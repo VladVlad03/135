@@ -1,0 +1,17 @@
+{
+  "name": "135",
+  "short_name": "135",
+  "lang": "ru",
+  "start_url": "/135/",
+  "scope": "/135/",
+  "display": "standalone",
+  "theme_color": "#0D1117",
+  "background_color": "#0D1117",
+  "icons": [
+    {
+      "src": "/135/icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "135",
+    "slug": "planner135",
+    "version": "1.0.0",
+    "scheme": "planner135",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "app.planner135.mobile",
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.app.planner135.mobile"
+        ]
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "app.planner135.mobile",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive.png",
+        "backgroundColor": "#0D1117"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-notifications",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0D1117",
+          "image": "./assets/icon.png",
+          "imageWidth": 156
+        }
+      ],
+      "@bacons/apple-targets",
+      "./plugins/widgets"
+    ]
+  }
+}
