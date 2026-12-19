@@ -277,7 +277,7 @@ export function expand(d: Data, through: string) {
           v ? add(day, Math.round((+date(v) - +date(t.day)) / 86400000)) : "";
         put(d, {
           ...t,
-          id: uid(),
+          id: t.id + "_repeat_" + day,
           parent: t.id,
           day,
           deadline: offset(t.deadline),
