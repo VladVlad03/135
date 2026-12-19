@@ -1,4 +1,5 @@
 import "react-native-gesture-handler";
+import { startSync } from "../src/CloudPanel";
 import { useEffect, useState } from "react";
 import {
   View,
@@ -191,6 +192,7 @@ export default function Layout() {
   useEffect(() => {
     boot(true);
     evening();
+    const stopSync = startSync();
     const delay = setTimeout(() => show(true), 760);
     let zone = new Date().getTimezoneOffset();
     const check = () => {
@@ -211,6 +213,7 @@ export default function Layout() {
     );
     return () => {
       clearTimeout(delay);
+      stopSync();
       clearInterval(timer);
       app.remove();
       listener.remove();

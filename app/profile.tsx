@@ -17,6 +17,7 @@ import { usePlan, useIndex, change, state, toast, set } from "../src/store";
 import { Data, empty } from "../src/types";
 import { series, span, done, rollover, put, locked } from "../src/engine";
 import { Preferences } from "../src/Preferences";
+import { CloudPanel, disconnectBeforeReplace } from "../src/CloudPanel";
 import { exportFile, importFile } from "../src/services/backup";
 import { enabled, sync } from "../src/services/cloud";
 export default function Profile() {
@@ -38,6 +39,7 @@ export default function Profile() {
   }
   function apply() {
     if (!confirm) return;
+    disconnectBeforeReplace();
     if (
       change(
         (a) => {
@@ -81,6 +83,7 @@ export default function Profile() {
           </>
         )}
       </Card>
+      <CloudPanel />
       <Preferences />
       <Fold title="История отчётов" initial={false}>
         {[d.daily, d.weekly].map((set, j) => (
