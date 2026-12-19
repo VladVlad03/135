@@ -35,6 +35,7 @@ for (const name of fs.readdirSync(path.join(dist,"assets"),{recursive:true})) {
 if (code.includes("/assets/node_modules/")) throw Error("Есть неперенесённые ресурсы");
 fs.mkdirSync(dest, {recursive:true});
 fs.writeFileSync(path.join(dest,"app.js"), code);
+const revision = require("node:crypto").createHash("sha256").update(code).digest("hex").slice(0,12);
 fs.copyFileSync(path.join(root,"assets/icon.png"),path.join(dest,"icon.png"));
 fs.writeFileSync(path.join(dest,"manifest.webmanifest"), JSON.stringify({
   name:"135",short_name:"135",lang:"ru",start_url:base+"/",scope:base+"/",
@@ -42,7 +43,7 @@ fs.writeFileSync(path.join(dest,"manifest.webmanifest"), JSON.stringify({
   icons:[{src:base+"/icon.png",sizes:"1024x1024",type:"image/png"}]
 },null,2));
 html = html.replace('lang="en"', 'lang="ru"')
-  .replace(entry, base + "/app.js")
+  .replace(entry, base + "/app.js?v=" + revision)
   .replace(/<link rel="icon"[^>]*>/, '<link rel="icon" href="'+base+'/icon.png">')
   .replace("</head>", '<meta name="theme-color" content="#0D1117"><link rel="apple-touch-icon" href="'+base+'/icon.png"><link rel="manifest" href="'+base+'/manifest.webmanifest"></head>');
 fs.writeFileSync(path.join(dest,"index.html"),html);
